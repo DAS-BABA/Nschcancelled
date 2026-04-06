@@ -1,36 +1,217 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Suspended - Developer Notice</title>
+    <meta name="description" content="This webpage has been temporarily shut down by the developer.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        :root {
+            --bg-color: #0b0c10;
+            --card-bg: rgba(22, 24, 29, 0.6);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-main: #f0f2f5;
+            --text-muted: #9aa0a6;
+            --accent: #ff4757;
+            --accent-glow: rgba(255, 71, 87, 0.4);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
         body {
-            font-family: Arial, sans-serif;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
             display: flex;
-            justify-content: center;
             align-items: center;
-            height: 100vh;
-            margin: 0;
-            background-color: #f4f4f4;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 1rem;
         }
+
+        /* Background Effects */
+        .background-effects {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .glow-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.5;
+            animation: float 20s infinite ease-in-out alternate;
+        }
+
+        .orb-1 { 
+            top: -10%; left: -10%; width: 50vw; height: 50vw; 
+            background: radial-gradient(circle, rgba(255, 71, 87, 0.15) 0%, rgba(11, 12, 16, 0) 70%); 
+        }
+
+        .orb-2 { 
+            bottom: -20%; right: -10%; width: 60vw; height: 60vw; 
+            background: radial-gradient(circle, rgba(255, 107, 129, 0.1) 0%, rgba(11, 12, 16, 0) 70%); 
+            animation-delay: -5s; 
+        }
+
+        @keyframes float { 
+            0% { transform: translate(0, 0) scale(1); } 
+            100% { transform: translate(5%, 5%) scale(1.1); } 
+        }
+        
         .container {
+            max-width: 600px;
+            width: 100%;
+            padding: 3.5rem 2.5rem;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
             text-align: center;
-            padding: 20px;
-            border: 2px solid #ccc;
-            background: white;
-            border-radius: 8px;
+            border-top: 4px solid var(--accent);
+            animation: slideUp 0.6s ease-out;
         }
-        .status {
-            color: #d9534f; /* Red color for 'cancelled' */
-            font-weight: bold;
-            margin-top: 10px;
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+        
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--accent);
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .icon-container {
+            font-size: 4.5rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 20px var(--accent-glow);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); filter: drop-shadow(0 0 15px rgba(255, 71, 87, 0.4)); }
+            50% { transform: scale(1.05); filter: drop-shadow(0 0 25px rgba(255, 71, 87, 0.6)); }
+            100% { transform: scale(1); filter: drop-shadow(0 0 15px rgba(255, 71, 87, 0.4)); }
+        }
+
+        .title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            letter-spacing: -0.5px;
+            color: var(--text-main);
+        }
+        
+        .message {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 2.5rem;
+            padding: 0 1rem;
+        }
+        
+        .highlight {
+            color: #fff;
+            font-weight: 600;
+            background: rgba(255, 71, 87, 0.15);
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+            border-bottom: 1px dashed var(--accent);
+        }
+
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 71, 87, 0.1);
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            padding: 0.9rem 2.2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(255, 71, 87, 0.15);
+        }
+        
+        .action-btn:hover {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 0 25px rgba(255, 71, 87, 0.4);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 2.5rem 1.5rem; }
+            .title { font-size: 1.8rem; }
+            .message { padding: 0; font-size: 1rem; }
         }
     </style>
 </head>
 <body>
-
-    <div class="container">
-        <h1><s>CampusHub</s></h1>
-        <p class="status">Project is Cancelled</p>
+    <div class="background-effects">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
     </div>
 
+    <div class="container">
+        <div class="status-badge">
+            <div class="status-dot"></div>
+            SYSTEM OFFLINE
+        </div>
+        
+        <div class="icon-container">
+            <i class="fa-solid fa-lock"></i>
+        </div>
+        
+        <h1 class="title">Temporarily Shut Down</h1>
+        
+        <p class="message">
+            Access to this website has been restricted by the <span class="highlight">Developer</span>. 
+            The platform is currently under administrative hold due to unresolved matters and will remain offline until further notice.
+        </p>
+        
+
+    </div>
 </body>
 </html>
